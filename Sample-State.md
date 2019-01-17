@@ -3,40 +3,39 @@
 ```js
 {
   entities: {
-    chirps: {
+    questions: {
       1: {
         id: 1,
-        body: "bluebirds like blueberries",
+        title: "what is consciousness?",
         authorId: 11,
-        likerIds: [11, 25]
+        upvoteIds: [11, 42]
       },
       2: {
         id: 2,
-        body: "bluebirds also like blue potatoes",
-        authorId: 25,
-        likerIds: []
+        title: "why is it ethical to kill live stock for food, but not for scientific experiments?",
+        authorId: 42,
+        upvoteIds: []
       },
       3: {
         id: 3,
-        body: "bluebirds are more like fruit",
+        title: "if elephants have the most neurons, why aren't elephants the smartest animals?",
         authorId: 11,
-        likerIds: [25]
+        upvoteIds: [42]
       }
     },
     users: {
       11: {
         id: 11,
-        username: "blue_macaw",
-        authoredChirpIds: [1, 3],
-        likedChirpIds: [1],
+        username: "John Smith, former blacksmith",
+        authoredQuestionsIds: [1, 3],
+        upvoteAnswerIds: [1],
         
       },
-      25: {
-        id: 25,
-        username: "blue_toucan",
-        authoredChirpIds: [2],
-        likedChirpIds: [1, 3],
-        imgUrl: "https://cdn.pixabay.com/photo/2015/10/01/16/43/toucan-967334_960_720.jpg"
+      42: {
+        id: 42,
+        username: "Shery ",
+        authoredQuestionsIds: [2],
+        upvoteAnswerIds: [1, 3],
       }
     }
   },
@@ -45,8 +44,8 @@
   },
   errors: {
     login: ["Incorrect username/password combination"],
-    chirpForm: ["Chirp body cannot be blank"],
+    questionForm: ["Question title cannot be blank"],
   },
-  session: { currentUserId: 25 }
+  session: { currentUserId: 42 }
 }
 ```
