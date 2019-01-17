@@ -33,7 +33,7 @@
       },
       42: {
         id: 42,
-        username: "Shery ",
+        username: "Sherlock Holmes",
         authoredQuestionsIds: [2],
         upvoteAnswerIds: [1, 3],
       }
