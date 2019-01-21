@@ -31,7 +31,8 @@
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `user_id`         | integer   | not null, indexed, foreign key |
-| `question_id`     | integer   | not null, indexed, foreign key |             
+| `question_id`     | integer   | not null, indexed, foreign key |          | `body`            | string    | not null                       |
+   
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
@@ -39,42 +40,64 @@
 + `question_id` references `questions`
 + index on `[:question_id, :user_id], unique: true`
 + index on `:user_id, unique: true`
-
   
 ## `Comments`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `user_id`         | integer   | not null, indexed, foreign key |
-| `answer_id`       | integer   | not null, indexed, foreign key |             
+| `answer_id`       | integer   | not null, indexed, foreign key |          | `body`            | string    | not null                       |
+   
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
 + `user_id` references `users`  
-+ `answer_id` references `chirps`
++ `answer_id` references `answers`
 + index on `[:question_id, :user_id], unique: true`
 + index on `:user_id, unique: true`
 
-  
 ## `Topics`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `question_id`     | integer   | not null, indexed, foreign key |             
+| `description`     | string    | not null                       |
+   
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
 + `question_id` references `questions`
 + index on `:question_id, unique: true`
-
 
 ## `Tags`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `question_id`     | integer   | not null, indexed, foreign key |             
+| `description`     | string    | not null                       | 
+
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
+## `Question Topics'
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `question_id`     | integer   | not null, indexed, foreign key | 
+| `topic_id`        | integer   | not null, indexed, foreign key | 
+
 + `question_id` references `questions`
++ `topic_id` references `topics`
 + index on `:question_id, unique: true`
++ index on `:topic_id, unique: true`
+
+## `Tagged Questions'
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `question_id`     | integer   | not null, indexed, foreign key | 
+| `tag_id`          | integer   | not null, indexed, foreign key | 
+
++ `question_id` references `questions`
++ `tag_id` references `tags`
++ index on `:question_id, unique: true`
++ index on `:tag_id, unique: true`
+
+
+Users have many questions and answers. A question has many answers and tags. Each answer has many comments. A question belongs to a topic. 
