@@ -23,19 +23,55 @@
         upvoteIds: [42]
       }
     },
+    answers: {
+      1: {
+        id: 1,
+        body: "There are many theories of consciousness, and our understanding of consciousness is very limited. This question is too broad",
+        userId: 111,
+        questionId: 1,
+      },
+    },
+    topics: {
+      1: {
+        id: 1,
+        body: 'Mind',
+        questions: [1, 3]
+      },
+      2 :{
+        id: 2
+        body: "Physics"
+        questions: []
+      },
+      3 :{
+        id: 3
+        body: "Ethics"
+        questions: [2]
+      }
+    comments: {
+      1: {
+        userId: 42
+        answerId: 1,
+        body: 'User 111 is right. The real problem of consciousness has to do with explaining qualitative mental states, i.e., what something is like for a subject of experience. Some argue for a higher order theory of consciousness: that one has a higher order mental state causing one to be aware of a first order mental state. Others argue for first order theory of conscioussness: a mental state is itself aware of what something is like for that organism. There is no easy answer',
+        answer: [1]
+      },
     users: {
       11: {
         id: 11,
         username: "John Smith, former blacksmith",
         authoredQuestionsIds: [1, 3],
         upvoteAnswerIds: [1],
-        
       },
       42: {
         id: 42,
-        username: "Sherlock Holmes, long retired detective",
+        username: "Sherlock Holmes, retired detective",
         authoredQuestionsIds: [2],
         upvoteAnswerIds: [1, 3],
+      }
+      111: {
+        id: 111,
+        username: "Shrodinger, cat owner",
+        authoredQuestionsIds: [],
+        upvoteAnswerIds: [],
       }
     }
   },
@@ -45,7 +81,10 @@
   errors: {
     login: ["Incorrect username/password combination"],
     questionForm: ["Question title cannot be blank"],
+    AnswerForm: ["Answer body cannot be blank"],
+    CommentForm: ["Comment body cannot be blank"],
   },
   session: { currentUserId: 42 }
 }
 ```
+
