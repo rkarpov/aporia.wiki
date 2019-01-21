@@ -77,7 +77,7 @@
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
-## `Question Topics'
+## `Question Topics`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `question_id`     | integer   | not null, indexed, foreign key | 
@@ -88,7 +88,7 @@
 + index on `:question_id, unique: true`
 + index on `:topic_id, unique: true`
 
-## `Tagged Questions'
+## `Tagged Questions`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `question_id`     | integer   | not null, indexed, foreign key | 
