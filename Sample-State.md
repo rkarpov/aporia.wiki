@@ -57,19 +57,19 @@
     users: {
       11: {
         id: 11,
-        username: "John Smith, former blacksmith",
+        username: "John Smith"
         authoredQuestionsIds: [1, 3],
         upvoteAnswerIds: [1],
       },
       42: {
         id: 42,
-        username: "Sherlock Holmes, retired detective",
+        username: "Sherlock Holmes"
         authoredQuestionsIds: [2],
         upvoteAnswerIds: [1, 3],
       }
       111: {
         id: 111,
-        username: "Shrodinger, cat owner",
+        username: "Shrodinger"
         authoredQuestionsIds: [],
         upvoteAnswerIds: [],
       }
