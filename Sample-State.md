@@ -58,18 +58,21 @@
       11: {
         id: 11,
         username: "John Smith"
+        email: "strongArmSmith@gmail.com"
         authoredQuestionsIds: [1, 3],
         upvoteAnswerIds: [1],
       },
       42: {
         id: 42,
         username: "Sherlock Holmes"
+        email: "bakerStreetLondon@aol.com"
         authoredQuestionsIds: [2],
         upvoteAnswerIds: [1, 3],
       }
       111: {
         id: 111,
         username: "Shrodinger"
+        email: "catInTheBox@hotmail.com"
         authoredQuestionsIds: [],
         upvoteAnswerIds: [],
       }
