@@ -20,10 +20,12 @@
 | `id`                 | integer   | not null, primary key          |
 | `body`               | string    | not null                       |
 | `question_id`        | integer   | not null, indexed, foreign key |
+| `topic_id`           | integer   | not null, indexed, foreign key |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
 + `author_id` references `users`
++ `topic_id` references `topics`
 + index on `author_id`
   
 ## `Answers`
@@ -78,6 +80,7 @@
 ## `Question Topics`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
 | `question_id`     | integer   | not null, indexed, foreign key | 
 | `topic_id`        | integer   | not null, indexed, foreign key | 
 
@@ -89,6 +92,7 @@
 ## `Tagged Questions`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
 | `question_id`     | integer   | not null, indexed, foreign key | 
 | `tag_id`          | integer   | not null, indexed, foreign key | 
 
