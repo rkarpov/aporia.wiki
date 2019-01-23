@@ -27,6 +27,7 @@
 + `author_id` references `users`
 + `topic_id` references `topics`
 + index on `author_id`
++ index on `topic_id`
   
 ## `Answers`
 | column name       | data type | details                        |
