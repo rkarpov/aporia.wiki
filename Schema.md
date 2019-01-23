@@ -102,5 +102,15 @@
 + index on `:question_id, unique: true`
 + index on `:tag_id, unique: true`
 
+  
+## `UpVotes`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `question_id`     | integer   | not null, indexed, foreign key |
+| `answer_id`       | integer   | not null, indexed, foreign key |
+| `boolean`         | integer   | not null                       |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
 
-Users have many questions and answers. A question has many answers and tags. Each answer has many comments. A question belongs to a topic. 
+Questions and answers can have many upvotes
